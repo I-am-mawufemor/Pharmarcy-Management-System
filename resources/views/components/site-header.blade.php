@@ -7,7 +7,11 @@
   </a>
 
   @auth
+    @if (auth()->user()->role==='admin')
+      <a href="{{ route('admin.dashboard') }}" class="btn btn-primary">Dashboard</a>
+    @else
       <a href="{{ route('dashboard') }}" class="btn btn-primary">Dashboard</a>
+    @endif
   @else
       <a href="{{ route('login') }}" class="btn btn-primary">Login</a>
   @endauth
