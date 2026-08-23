@@ -40,12 +40,15 @@ new class extends Component
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('admin.products')" :active="request()->routeIs('dashboard')" wire:navigate>
+                    <x-nav-link :href="route('admin.products.index')" :active="request()->routeIs('index')" wire:navigate>
                         {{ __('Products') }}
                     </x-nav-link>
 
-                     <x-nav-link :href="route('admin.categories')" :active="request()->routeIs('dashboard')" wire:navigate>
+                     <x-nav-link :href="route('admin.categories.index')" :active="request()->routeIs('index')" wire:navigate>
                         {{ __('Categories') }}
+                    </x-nav-link>
+                     <x-nav-link :href="route('admin.register')" :active="request()->routeIs('index')" wire:navigate>
+                        {{ __('Register') }}
                     </x-nav-link>
 
                     @else

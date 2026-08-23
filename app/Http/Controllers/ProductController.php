@@ -12,8 +12,10 @@ class ProductController extends Controller
      */
     public function index()
     {
-        //
-        return view('admin.products');
+         // $products = Product::all();
+        $products = Product::with('categories')->paginate(5);
+
+        return view('admin.products.index', compact('products'));
     }
 
     /**
@@ -29,7 +31,8 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+       
     }
 
     /**
